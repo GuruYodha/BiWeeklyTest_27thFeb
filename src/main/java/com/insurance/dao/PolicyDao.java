@@ -15,19 +15,21 @@ public class PolicyDao {
 	
 	public List<Policy> viewPolicies() {
 		
-		EntityManagerFactory emf=Hutil.getEntityManagerFactory();
-		EntityManager em=emf.createEntityManager();
+	    EntityManagerFactory emf = Hutil.getEntityManagerFactory();
+	    EntityManager em = emf.createEntityManager();
+	    List<Policy> policies = null;
 
-        Query query = em.createQuery("from ");
-        List<Policy> list = query.getResultList();
-
-        em.close();
-
-        return list;
-		
-		
+	    try {
+	        policies = em.createQuery("FROM Policy", Policy.class).getResultList();
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    } finally {
+	        em.close();
+	    }
+	    return policies;
 	}
-	public void purchasePolicy(int id) {
+	
+	public Policy purchasePolicy(int id) {
 
 		EntityManagerFactory emf=Hutil.getEntityManagerFactory();
 		EntityManager em=emf.createEntityManager();
@@ -36,7 +38,18 @@ public class PolicyDao {
 		Policy p=em.find(Policy.class, id);
 		
 		if (p != null) {
-		   System.out.println("Policy purchased "+ p);
+		   return p;
 		 }
-}
+		else return null;
+	}
+	
+	public void addPolicy(Policy policy) {
+		EntityManagerFactory emf=Hutil.getEntityManagerFactory();
+		EntityManager em=emf.createEntityManager();
+		EntityTransaction tr=em.getTransaction();
+		tr.begin();
+		em.persist(policy);
+		tr.commit();
+		em.close();
+	}
 }

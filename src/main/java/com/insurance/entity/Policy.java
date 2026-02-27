@@ -11,6 +11,13 @@ public class Policy {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int PolicyId;
 	
+	public int getPolicyId() {
+	    return PolicyId;
+	}
+
+	public void setPolicyId(int policyId) {
+	    PolicyId = policyId;
+	}
 
 	public String getName() {
 		return name;

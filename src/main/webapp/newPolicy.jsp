@@ -10,8 +10,8 @@
 <form action="AddPolicyServlet" method="post">
 
 NAME :<input type="text" name="name"></br>
-AMOUNT :<input type="password" name="password"></br>
-TIME(DURATION IN MONTHS) :<input type="number" name="password"></br>
+AMOUNT :<input type="number" name="amount"></br>
+TIME(DURATION IN MONTHS) :<input type="number" name="time"></br>
 <br/><input type="submit">
 
 </form>

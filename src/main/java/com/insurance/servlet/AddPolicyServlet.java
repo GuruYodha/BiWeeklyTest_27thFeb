@@ -7,6 +7,11 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.insurance.dao.CustomerDao;
+import com.insurance.dao.PolicyDao;
+import com.insurance.entity.Customer;
+import com.insurance.entity.Policy;
+
 /**
  * Servlet implementation class AddPolicyServlet
  */
@@ -34,8 +39,20 @@ public class AddPolicyServlet extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		
+		String name = request.getParameter("name");
+        int amount = Integer.parseInt(request.getParameter("amount"));
+        int time = Integer.parseInt(request.getParameter("time"));
+
+        Policy p=new Policy();
+        p.setAmount(amount);
+        p.setDuration(time);
+        p.setName(name);
+
+        PolicyDao pd= new PolicyDao();
+        pd.addPolicy(p);
+
+        response.sendRedirect("policySuccessfullyAdded.jsp");
 	}
 
 }
